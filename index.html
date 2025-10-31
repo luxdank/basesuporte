@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base de Conhecimento Técnica - Sistema de Suporte</title>
+    
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== VARIÁVEIS CSS E CONFIGURAÇÕES GLOBAIS ===== */
+        :root {
+            --primary-color: #6a1b9a;
+            --primary-dark: #4a148c;
+            --primary-light: #9c27b0;
+            --secondary-color: #7b1fa2;
+            --accent-color: #ab47bc;
+            --text-primary: #212121;
+            --text-secondary: #757575;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --bg-tertiary: #eeeeee;
+            --border-color: #e0e0e0;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --error-color: #f44336;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 20px rgba(0,0,0,0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Modo Escuro */
+        [data-theme="dark"] {
+            --text-primary: #f5f5f5;
+            --text-secondary: #bdbdbd;
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-tertiary: #404040;
+            --border-color: #555555;
+        }
+
+        /* ===== RESET E ESTILOS BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            line-height: 1.6;
+        }
+
+        /* ===== CABEÇALHO ===== */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* ===== CONTAINER PRINCIPAL ===== */
+        main {
+            flex: 1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== BARRA DE PESQUISA ===== */
+        .search-container {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .search-wrapper {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 27, 154, 0.1);
+            background: var(--bg-primary);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        .search-results {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* ===== ABAS DE NAVEGAÇÃO ===== */
+        .tabs-container {
+            background: var(--bg-primary);
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        .tabs-header {
+            display: flex;
+            background: var(--bg-secondary);
+            border-bottom: 2px solid var(--border-color);
+            overflow-x: auto;
+            scrollbar-width: thin;
+        }
+
+        .tab-button {
+            flex: 1;
+            min-width: 150px;
+            padding: 1.2rem 1.5rem;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .tab-button:hover {
+            background: rgba(106, 27, 154, 0.05);
+            color: var(--primary-color);
+        }
+
+        .tab-button.active {
+            color: var(--primary-color);
+            background: var(--bg-primary);
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: scaleX(0);
+            }
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        .tab-content {
+            padding: 2rem;
+            min-height: 400px;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* ===== TABELAS ===== */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-primary);
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        tbody tr {
+            transition: var(--transition);
+        }
+
+        tbody tr:hover {
+            background: var(--bg-secondary);
+            transform: scale(1.01);
+            box-shadow: var(--shadow-sm);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ===== BOTÕES ===== */
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-icon {
+            padding: 0.5rem;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-sm {
+            padding: 0.25rem 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        /* ===== GRUPOS DE VLAN ===== */
+        .vlan-region {
+            margin-bottom: 2rem;
+        }
+
+        .vlan-region-title {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 1.25rem 1.5rem;
+            border-radius: 15px 15px 0 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .vlan-slots-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .vlan-slot {
+            background: var(--bg-primary);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .vlan-slot:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .vlan-slot-header {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .vlan-slot-body {
+            padding: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .vlan-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .vlan-item:hover {
+            background: var(--bg-secondary);
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+            margin: 0 -0.5rem;
+            border-radius: 5px;
+        }
+
+        .vlan-item:last-child {
+            border-bottom: none;
+        }
+
+        .vlan-number {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-family: 'Courier New', monospace;
+        }
+
+        .vlan-port {
+            color: var(--text-secondary);
+            font-family: 'Courier New', monospace;
+        }
+
+        .vlan-copy-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 50%;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            opacity: 0;
+        }
+
+        .vlan-item:hover .vlan-copy-btn {
+            opacity: 1;
+        }
+
+        .vlan-copy-btn:hover {
+            background: rgba(106, 27, 154, 0.1);
+            transform: scale(1.1);
+        }
+
+        /* ===== CONTROLES DE EXPORTAÇÃO ===== */
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .controls-left, .controls-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== TOAST NOTIFICATIONS ===== */
+        .toast-container {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .toast {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 300px;
+            animation: slideInRight 0.3s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.removing {
+            animation: slideOutRight 0.3s ease-out forwards;
+        }
+
+        @keyframes slideOutRight {
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        .toast-icon {
+            font-size: 1.5rem;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success-color);
+        }
+
+        .toast.success .toast-icon {
+            color: var(--success-color);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error-color);
+        }
+
+        .toast.error .toast-icon {
+            color: var(--error-color);
+        }
+
+        .toast.warning {
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .toast.warning .toast-icon {
+            color: var(--warning-color);
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .toast-message {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .toast-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: var(--primary-color);
+            animation: progress 3s linear forwards;
+        }
+
+        @keyframes progress {
+            from {
+                width: 100%;
+            }
+            to {
+                width: 0%;
+            }
+        }
+
+        /* ===== MODO ESCURO TOGGLE ===== */
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(180deg);
+        }
+
+        /* ===== BADGES ===== */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .badge.secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        /* ===== STATUS INDICATORS ===== */
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-indicator.online {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success-color);
+        }
+
+        .status-indicator.offline {
+            background: rgba(244, 67, 54, 0.1);
+            color: var(--error-color);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* ===== RODAPÉ ===== */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-top: auto;
+            box-shadow: 0 -4px 6px rgba(0,0,0,0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-left {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-brand {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .footer-heart {
+            color: #ff6b6b;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .footer-version {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .tabs-header {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                width: 100%;
+            }
+
+            .controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .controls-left, .controls-right {
+                justify-content: center;
+            }
+
+            .table-container {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .toast {
+                min-width: 250px;
+                right: 10px;
+                left: 10px;
+            }
+
+            .vlan-slots-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .footer-right {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        /* ===== LOADING SPINNER ===== */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .empty-state-message {
+            font-size: 1rem;
+        }
+
+        /* ===== HIGHLIGHT ANIMATION ===== */
+        .highlight {
+            animation: highlight 1s ease-out;
+        }
+
+        @keyframes highlight {
+            0% {
+                background: rgba(106, 27, 154, 0.3);
+            }
+            100% {
+                background: transparent;
+            }
+        }
+
+        /* ===== COMANDOS RÁPIDOS ===== */
+        .quick-commands {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .command-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .command-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .command-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .command-text {
+            font-family: 'Courier New', monospace;
+            background: var(--bg-primary);
+            padding: 0.5rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        /* ===== NOTAS LOCAIS ===== */
+        .notes-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+        }
+
+        .notes-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .notes-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 27, 154, 0.1);
+        }
+
+        .notes-controls {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* ===== SENHAS GRID ===== */
+        .passwords-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .password-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .password-item:hover {
+            border-color: var(--primary-color);
+            background: var(--bg-tertiary);
+        }
+
+        .password-text {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .password-copy {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 50%;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .password-copy:hover {
+            background: rgba(106, 27, 154, 0.1);
+            transform: scale(1.1);
+        }
+
+        .users-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .user-badge {
+            background: var(--primary-light);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .user-badge:hover {
+            background: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        /* ===== VLAN STATS ===== */
+        .vlan-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .stat-icon {
+            font-size: 1.5rem;
+        }
+
+        .stat-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🧠</div>
+                <span>Base de Conhecimento Técnica</span>
+            </div>
+            <div class="header-controls">
+                <span class="badge" id="totalRecords">0 registros</span>
+                <button class="theme-toggle" id="themeToggle" title="Alternar tema">
+                    🌙
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <main>
+        <div class="container">
+            <!-- BARRA DE PESQUISA -->
+            <section class="search-container">
+                <div class="search-wrapper">
+                    <input 
+                        type="text" 
+                        class="search-input" 
+                        id="searchInput" 
+                        placeholder="Pesquisar em toda a base de conhecimento..."
+                        autocomplete="off"
+                    >
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="search-results" id="searchResults"></div>
+            </section>
+
+            <!-- ABAS DE CONTEÚDO -->
+            <section class="tabs-container">
+                <div class="tabs-header">
+                    <button class="tab-button active" data-tab="equipamentos">
+                        🖥️ Equipamentos
+                    </button>
+                    <button class="tab-button" data-tab="senhas">
+                        🔑 Senhas
+                    </button>
+                    <button class="tab-button" data-tab="vlans">
+                        🌐 VLANs
+                    </button>
+                    <button class="tab-button" data-tab="comandos">
+                        ⚡ Comandos Rápidos
+                    </button>
+                    <button class="tab-button" data-tab="notas">
+                        📝 Notas
+                    </button>
+                </div>
+
+                <div class="tab-content">
+                    <!-- ABA DE EQUIPAMENTOS -->
+                    <div class="tab-pane active" id="equipamentos">
+                        <div class="controls-bar">
+                            <div class="controls-left">
+                                <h2>Equipamentos e Acessos Telnet</h2>
+                            </div>
+                            <div class="controls-right">
+                                <button class="btn btn-primary" id="exportEquipamentos">
+                                    📥 Exportar CSV
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table id="equipamentosTable">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo</th>
+                                        <th>Identificação</th>
+                                        <th>Local / Descrição</th>
+                                        <th>IP Principal</th>
+                                        <th>IP Secundário</th>
+                                        <th>Comando Telnet</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="equipamentosBody">
+                                    <!-- Dados serão inseridos via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ABA DE SENHAS -->
+                    <div class="tab-pane" id="senhas">
+                        <div class="controls-bar">
+                            <div class="controls-left">
+                                <h2>Usuários e Senhas</h2>
+                            </div>
+                            <div class="controls-right">
+                                <button class="btn btn-primary" id="exportSenhas">
+                                    📥 Exportar CSV
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table id="senhasTable">
+                                <thead>
+                                    <tr>
+                                        <th>Equipamento</th>
+                                        <th>Usuário(s)</th>
+                                        <th>Senha(s)</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="senhasBody">
+                                    <!-- Dados serão inseridos via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ABA DE VLANS -->
+                    <div class="tab-pane" id="vlans">
+                        <div class="controls-bar">
+                            <div class="controls-left">
+                                <h2>Configurações de VLAN</h2>
+                            </div>
+                            <div class="controls-right">
+                                <button class="btn btn-primary" id="exportVlans">
+                                    📥 Exportar CSV
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Estatísticas das VLANs -->
+                        <div class="vlan-stats">
+                            <div class="stat-card">
+                                <span class="stat-icon">🌐</span>
+                                <div class="stat-content">
+                                    <span class="stat-label">Total VLANs</span>
+                                    <span class="stat-value" id="totalVlans">0</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-icon">📍</span>
+                                <div class="stat-content">
+                                    <span class="stat-label">Regiões</span>
+                                    <span class="stat-value">2</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-icon">🔌</span>
+                                <div class="stat-content">
+                                    <span class="stat-label">Total Slots</span>
+                                    <span class="stat-value">8</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="vlansContainer">
+                            <!-- Grupos de VLAN serão inseridos via JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- ABA DE COMANDOS RÁPIDOS -->
+                    <div class="tab-pane" id="comandos">
+                        <div class="controls-bar">
+                            <div class="controls-left">
+                                <h2>Comandos Rápidos</h2>
+                            </div>
+                            <div class="controls-right">
+                                <select class="btn btn-secondary" id="commandFilter">
+                                    <option value="all">Todos</option>
+                                    <option value="router">Roteadores</option>
+                                    <option value="switch">Switches</option>
+                                    <option value="vsol">VSOL</option>
+                                    <option value="huawei">Huawei</option>
+                                    <option value="furukawa">Furukawa</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="quick-commands" id="quickCommands">
+                            <!-- Comandos serão inseridos via JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- ABA DE NOTAS -->
+                    <div class="tab-pane" id="notas">
+                        <div class="notes-section">
+                            <h2>Anotações do Técnico</h2>
+                            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                                Salve suas anotações localmente. Elas persistirão mesmo após fechar o navegador.
+                            </p>
+                            <textarea 
+                                class="notes-textarea" 
+                                id="notesTextarea" 
+                                placeholder="Digite suas anotações aqui..."
+                            ></textarea>
+                            <div class="notes-controls">
+                                <button class="btn btn-secondary" id="clearNotes">
+                                    🗑️ Limpar
+                                </button>
+                                <button class="btn btn-primary" id="saveNotes">
+                                    💾 Salvar Notas
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-brand">
+                    <span>🧠</span>
+                    <span>Base de Conhecimento Técnica</span>
+                </div>
+                <div class="footer-copyright">
+                    <span>© 2025 Desenvolvido por Luiz Henrique</span>
+                    <span class="footer-heart"></span>
+                </div>
+            </div>
+            <div class="footer-right">
+                <span class="footer-version">v1.0.0</span>
+                <a href="#" class="footer-link" onclick="showAbout(); return false;">
+                    <span>ℹ️</span>
+                    <span>Sobre</span>
+                </a>
+                <a href="#" class="footer-link" onclick="exportAllData(); return false;">
+                    <span>📦</span>
+                    <span>Exportar Tudo</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CONTAINER DE TOASTS -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ===== VARIÁVEIS GLOBAIS E CONFIGURAÇÃO =====
+        
+        // Base de dados atualizada com as informações fornecidas
+        const database = {
+            equipamentos: [
+                {
+                    tipo: "NN",
+                    identificacao: "SBO1 (FRKW)",
+                    local: "XAVANTES",
+                    ipPrincipal: "192.168.200.3",
+                    ipSecundario: "",
+                    comando: "system telnet 192.168.200.3"
+                },
+                {
+                    tipo: "NN",
+                    identificacao: "SBO2 (FRKW)",
+                    local: "STA. MARIA / SÃO BERN.",
+                    ipPrincipal: "192.168.200.2",
+                    ipSecundario: "192.168.80.2",
+                    comando: "system telnet 192.168.200.2"
+                },
+                {
+                    tipo: "NN",
+                    identificacao: "SBO3 (FRKW)",
+                    local: "NOVA PIAM / ST. AMÉLIA",
+                    ipPrincipal: "192.168.224.10",
+                    ipSecundario: "192.168.80.2",
+                    comando: "system telnet 192.168.224.10"
+                },
+                {
+                    tipo: "NN",
+                    identificacao: "SBO4 (FRKW)",
+                    local: "SANTA AMÉLIA",
+                    ipPrincipal: "192.168.80.2",
+                    ipSecundario: "",
+                    comando: "system telnet 192.168.80.2"
+                },
+                {
+                    tipo: "NN",
+                    identificacao: "PSV7 (FRKW)",
+                    local: "SÃO VICENTE",
+                    ipPrincipal: "192.168.90.2",
+                    ipSecundario: "",
+                    comando: "system telnet 192.168.90.2"
+                },
+                {
+                    tipo: "NN / ED",
+                    identificacao: "NOKIA",
+                    local: "CLI",
+                    ipPrincipal: "",
+                    ipSecundario: "",
+                    comando: "IR P/ LOGIN"
+                },
+                {
+                    tipo: "NN / ED",
+                    identificacao: "NOKIA",
+                    local: "TL1",
+                    ipPrincipal: "",
+                    ipSecundario: "",
+                    comando: "IR P/ LOGIN"
+                },
+                {
+                    tipo: "ED",
+                    identificacao: "SB1 (FRKW)",
+                    local: "SÃO BENTO 1",
+                    ipPrincipal: "172.21.102.22",
+                    ipSecundario: "",
+                    comando: "system telnet 172.21.102.22"
+                },
+                {
+                    tipo: "ED",
+                    identificacao: "SB2 (FRKW)",
+                    local: "SÃO BENTO 2",
+                    ipPrincipal: "172.21.102.26",
+                    ipSecundario: "",
+                    comando: "system telnet 172.21.102.26"
+                },
+                {
+                    tipo: "ED",
+                    identificacao: "SB3 (FRKW)",
+                    local: "SÃO BENTO 3",
+                    ipPrincipal: "172.21.102.6",
+                    ipSecundario: "",
+                    comando: "system telnet 172.21.102.6"
+                },
+                {
+                    tipo: "ED",
+                    identificacao: "PQA-2 (FRKW)",
+                    local: "PARQUE AMORIM 2",
+                    ipPrincipal: "172.21.102.18",
+                    ipSecundario: "",
+                    comando: "system telnet 172.21.102.18"
+                },
+                {
+                    tipo: "ED",
+                    identificacao: "PQA-3 (FRKW)",
+                    local: "PARQUE AMORIM 3",
+                    ipPrincipal: "172.21.102.10",
+                    ipSecundario: "",
+                    comando: "system telnet 172.21.102.10"
+                },
+                {
+                    tipo: "ED",
+                    identificacao: "FURUKAWA",
+                    local: "GPON VASCO",
+                    ipPrincipal: "192.168.10.254",
+                    ipSecundario: "",
+                    comando: "system telnet 192.168.10.254"
+                },
+                {
+                    tipo: "ED",
+                    identificacao: "FURUKAWA",
+                    local: "GPON LOTE XV",
+                    ipPrincipal: "192.168.0.20",
+                    ipSecundario: "",
+                    comando: "system telnet 192.168.0.20"
+                },
+                {
+                    tipo: "ED",
+                    identificacao: "FURUKAWA",
+                    local: "GPON LOTE XV 3",
+                    ipPrincipal: "172.21.102.14",
+                    ipSecundario: "",
+                    comando: "system telnet 172.21.102.14"
+                }
+            ],
+            senhas: [
+                {
+                    equipamento: "MERCUSYS",
+                    usuarios: [],
+                    senhas: ["DWp@ssw0rd", "dwp@ssw0rd"]
+                },
+                {
+                    equipamento: "TP-LINK AC1200G",
+                    usuarios: [],
+                    senhas: ["DWp@ssw0rd", "dwp@ssw0rd"]
+                },
+                {
+                    equipamento: "TP-LINK TLWR",
+                    usuarios: ["admin"],
+                    senhas: ["DWp@ssw0rd", "dwp@ssw0rd"]
+                },
+                {
+                    equipamento: "GREATEK",
+                    usuarios: ["super", "admin"],
+                    senhas: ["DWp@ssw0rd", "dwp@ssw0rd", "super123"]
+                },
+                {
+                    equipamento: "MULTILASER",
+                    usuarios: ["admin"],
+                    senhas: ["DWp@ssw0rd", "dwp@ssw0rd"]
+                },
+                {
+                    equipamento: "DLINK",
+                    usuarios: ["admin", "sem senha"],
+                    senhas: ["DWp@ssw0rd", "dwp@ssw0rd"]
+                },
+                {
+                    equipamento: "TRENDNET",
+                    usuarios: [],
+                    senhas: ["DWp@ssw0rd", "dwp@ssw0rd"]
+                },
+                {
+                    equipamento: "TENDA (TDTC)",
+                    usuarios: ["admin", "tendaxpon"],
+                    senhas: ["DWp@ssw0rd", "dwp@ssw0rd", "XPON#TDWLD"]
+                },
+                {
+                    equipamento: "VSOL (GPON)",
+                    usuarios: ["admin"],
+                    senhas: ["DWp@sw0rd", "dwp@sw0rd"]
+                },
+                {
+                    equipamento: "PARKS (PRKS)",
+                    usuarios: ["admin", "parks"],
+                    senhas: ["DWp@ssw0rd", "dwp@ssw0rd"]
+                },
+                {
+                    equipamento: "NOKIA (ALCL)",
+                    usuarios: ["AdminGPON"],
+                    senhas: ["dwp@ssw0rd", "DWp@ssw0rd", "ALC#FGU"]
+                },
+                {
+                    equipamento: "MAXPRINT (GPON)",
+                    usuarios: ["telecom", "admintelecom"],
+                    senhas: ["DWp@ssw0rd", "dwp@ssw0rd"]
+                },
+                {
+                    equipamento: "HUAWEI (HWTC)",
+                    usuarios: ["Epadmin", "adminEp", "Epuser"],
+                    senhas: ["DWp@ssw0rd", "dwp@ssw0rd", "userEp"]
+                },
+                {
+                    equipamento: "HUAWEI (ROUTER)",
+                    usuarios: [],
+                    senhas: ["DWp@ssw0rd", "dwp@ssw0rd"]
+                },
+                {
+                    equipamento: "FURUKAWA ONT423",
+                    usuarios: ["support", "admin"],
+                    senhas: ["DWp@ssw0rd", "dwp@ssw0rd", "fkw@123", "DWp@55w0rd!"]
+                },
+                {
+                    equipamento: "SHORELINE (SHLN)",
+                    usuarios: ["admin"],
+                    senhas: ["DWp@ssw0rd", "dwp@ssw0rd"]
+                },
+                {
+                    equipamento: "MITRASTAR",
+                    usuarios: ["support"],
+                    senhas: ["Netwf040417"]
+                },
+                {
+                    equipamento: "ASKEY 8115",
+                    usuarios: ["support"],
+                    senhas: ["admin@291196"]
+                },
+                {
+                    equipamento: "EURONET",
+                    usuarios: ["telecomadmin"],
+                    senhas: ["admintelecom"]
+                },
+                {
+                    equipamento: "FIBRON",
+                    usuarios: ["admin", "support"],
+                    senhas: ["8tg6w2b7q8"]
+                }
+            ],
+            vlans: {
+                "AMAPÁ": {
+                    "Slot 1": [],
+                    "Slot 2": [],
+                    "Slot 3": [],
+                    "Slot 4": []
+                },
+                "VALE": {
+                    "Slot 5": [],
+                    "Slot 6": [],
+                    "Slot 7": [],
+                    "Slot 8": []
+                }
+            },
+            comandos: [
+                { id: 1, titulo: "Ver Status OLT VSOL", comando: "show pon mac info", categoria: "vsol" },
+                { id: 2, titulo: "Reiniciar Porta PON", comando: "interface pon 0/1\nshutdown\nno shutdown", categoria: "vsol" },
+                { id: 3, titulo: "Ver Tabela ARP", comando: "show arp", categoria: "router" },
+                { id: 4, titulo: "Limpar Cache ARP", comando: "clear arp", categoria: "router" },
+                { id: 5, titulo: "Ver Configuração VLAN", comando: "show vlan brief", categoria: "switch" },
+                { id: 6, titulo: "Criar VLAN", comando: "vlan 100\nname Clientes\nexit", categoria: "switch" },
+                { id: 7, titulo: "Salvar Configuração Huawei", comando: "save", categoria: "huawei" },
+                { id: 8, titulo: "Ver Interfaces Huawei", comando: "display interface brief", categoria: "huawei" },
+                { id: 9, titulo: "Ping Teste", comando: "ping 8.8.8.8", categoria: "router" },
+                { id: 10, titulo: "Traceroute", comando: "traceroute google.com", categoria: "router" },
+                { id: 11, titulo: "Ver ONTs Online VSOL", comando: "show ont info", categoria: "vsol" },
+                { id: 12, titulo: "Resetar ONT VSOL", comando: "interface ont 0/1/1\nreset", categoria: "vsol" },
+                { id: 13, titulo: "Ver Status GPON Furukawa", comando: "show gpon onu state", categoria: "furukawa" },
+                { id: 14, titulo: "Resetar ONU Furukawa", comando: "interface gpon-olt_0/1/1\nont reset 1", categoria: "furukawa" },
+                { id: 15, titulo: "Ver Portas GPON Furukawa", comando: "show gpon port info", categoria: "furukawa" },
+                { id: 16, titulo: "Acessar MitraStar", comando: "telnet 192.168.1.1\nsupport\nNetwf040417", categoria: "router" },
+                { id: 17, titulo: "Acessar ASKEY 8115", comando: "telnet 192.168.1.1\nsupport\nadmin@291196", categoria: "router" },
+                { id: 18, titulo: "Acessar Euronet", comando: "telnet 192.168.1.1\ntelecomadmin\nadmintelecom", categoria: "router" },
+                { id: 19, titulo: "Acessar Fibron", comando: "telnet 192.168.1.1\nadmin\n8tg6w2b7q8", categoria: "router" },
+                { id: 20, titulo: "Configurar VLAN AMAPÁ", comando: "interface vlan 920\ndescription Cliente AMAPÁ\nexit", categoria: "switch" },
+                { id: 21, titulo: "Configurar VLAN VALE", comando: "interface vlan 600\ndescription Cliente VALE\nexit", categoria: "switch" }
+            ]
+        };
+
+        // Preenchendo as VLANs de AMAPÁ (Slots 1-4)
+        for (let i = 0; i < 16; i++) {
+            database.vlans["AMAPÁ"]["Slot 1"].push({
+                vlan: 920 + i,
+                porta: i + 1
+            });
+            database.vlans["AMAPÁ"]["Slot 2"].push({
+                vlan: 936 + i,
+                porta: i + 1
+            });
+            database.vlans["AMAPÁ"]["Slot 3"].push({
+                vlan: 952 + i,
+                porta: i + 1
+            });
+            database.vlans["AMAPÁ"]["Slot 4"].push({
+                vlan: 968 + i,
+                porta: i + 1
+            });
+        }
+
+        // Preenchendo as VLANs de VALE (Slots 5-8)
+        for (let i = 0; i < 16; i++) {
+            database.vlans["VALE"]["Slot 5"].push({
+                vlan: 600 + i,
+                porta: i + 1
+            });
+            database.vlans["VALE"]["Slot 6"].push({
+                vlan: 616 + i,
+                porta: i + 1
+            });
+            database.vlans["VALE"]["Slot 7"].push({
+                vlan: 700 + i,
+                porta: i + 1
+            });
+            database.vlans["VALE"]["Slot 8"].push({
+                vlan: 716 + i,
+                porta: i + 1
+            });
+        }
+
+        // Estado da aplicação
+        let currentTab = 'equipamentos';
+        let searchTerm = '';
+        let filteredData = {
+            equipamentos: [...database.equipamentos],
+            senhas: [...database.senhas],
+            vlans: JSON.parse(JSON.stringify(database.vlans)),
+            comandos: [...database.comandos]
+        };
+
+        // ===== FUNÇÕES UTILITÁRIAS =====
+
+        /**
+         * Exibe uma notificação toast
+         * @param {string} type - Tipo da notificação (success, error, warning)
+         * @param {string} title - Título da notificação
+         * @param {string} message - Mensagem da notificação
+         */
+        function showToast(type, title, message) {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icons = {
+                success: '✅',
+                error: '❌',
+                warning: '⚠️'
+            };
+            
+            toast.innerHTML = `
+                <span class="toast-icon">${icons[type]}</span>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <div class="toast-progress"></div>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Auto remover após 3 segundos
+            setTimeout(() => {
+                toast.classList.add('removing');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        /**
+         * Copia texto para a área de transferência
+         * @param {string} text - Texto a ser copiado
+         * @returns {Promise<boolean>} - Sucesso da operação
+         */
+        async function copyToClipboard(text) {
+            try {
+                // Tentar usar a Clipboard API moderna
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                } else {
+                    // Fallback para navegadores mais antigos
+                    const textArea = document.createElement('textarea');
+                    textArea.value = text;
+                    textArea.style.position = 'fixed';
+                    textArea.style.left = '-999999px';
+                    textArea.style.top = '-999999px';
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    
+                    const result = document.execCommand('copy');
+                    textArea.remove();
+                    return result;
+                }
+            } catch (error) {
+                console.error('Erro ao copiar texto:', error);
+                return false;
+            }
+        }
+
+        /**
+         * Exporta dados para formato CSV
+         * @param {Array} data - Dados a serem exportados
+         * @param {string} filename - Nome do arquivo
+         */
+        function exportToCSV(data, filename) {
+            if (!data || data.length === 0) {
+                showToast('warning', 'Aviso', 'Nenhum dado para exportar');
+                return;
+            }
+            
+            // Obter cabeçalhos
+            const headers = Object.keys(data[0]);
+            
+            // Criar conteúdo CSV
+            const csvContent = [
+                headers.join(','),
+                ...data.map(row => 
+                    headers.map(header => {
+                        const value = row[header];
+                        // Escapar valores com vírgulas ou aspas
+                        if (typeof value === 'string' && (value.includes(',') || value.includes('"'))) {
+                            return `"${value.replace(/"/g, '""')}"`;
+                        }
+                        return value;
+                    }).join(',')
+                )
+            ].join('\n');
+            
+            // Criar blob e download
+            const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `${filename}_${new Date().toISOString().slice(0, 10)}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('success', 'Exportado!', `Arquivo ${filename} exportado com sucesso`);
+        }
+
+        /**
+         * Filtra dados baseado no termo de pesquisa
+         * @param {string} term - Termo de pesquisa
+         */
+        function filterData(term) {
+            searchTerm = term.toLowerCase();
+            
+            // Filtrar equipamentos
+            filteredData.equipamentos = database.equipamentos.filter(item => {
+                return Object.values(item).some(value => 
+                    String(value).toLowerCase().includes(searchTerm)
+                );
+            });
+            
+            // Filtrar senhas
+            filteredData.senhas = database.senhas.filter(item => {
+                const searchText = searchTerm;
+                return item.equipamento.toLowerCase().includes(searchText) ||
+                       item.usuarios.some(user => user.toLowerCase().includes(searchText)) ||
+                       item.senhas.some(senha => senha.toLowerCase().includes(searchTerm));
+            });
+            
+            // Filtrar VLANs
+            const filteredVlans = {};
+            Object.keys(database.vlans).forEach(region => {
+                filteredVlans[region] = {};
+                Object.keys(database.vlans[region]).forEach(slot => {
+                    const filteredSlot = database.vlans[region][slot].filter(vlan => {
+                        return String(vlan.vlan).includes(searchTerm) ||
+                               String(vlan.porta).includes(searchTerm) ||
+                               region.toLowerCase().includes(searchTerm) ||
+                               slot.toLowerCase().includes(searchTerm);
+                    });
+                    if (filteredSlot.length > 0) {
+                        filteredVlans[region][slot] = filteredSlot;
+                    }
+                });
+                if (Object.keys(filteredVlans[region]).length === 0) {
+                    delete filteredVlans[region];
+                }
+            });
+            filteredData.vlans = filteredVlans;
+            
+            // Filtrar comandos
+            filteredData.comandos = database.comandos.filter(item => {
+                return item.titulo.toLowerCase().includes(searchTerm) ||
+                       item.comando.toLowerCase().includes(searchTerm) ||
+                       item.categoria.toLowerCase().includes(searchTerm);
+            });
+            
+            // Atualizar contagem de resultados
+            updateSearchResults();
+            
+            // Renderizar dados filtrados na aba atual
+            renderCurrentTab();
+        }
+
+        /**
+         * Atualiza a contagem de resultados da pesquisa
+         */
+        function updateSearchResults() {
+            const searchResults = document.getElementById('searchResults');
+            const totalFiltered = 
+                filteredData.equipamentos.length +
+                filteredData.senhas.length +
+                Object.values(filteredData.vlans).reduce((acc, region) => 
+                    acc + Object.values(region).reduce((slotAcc, slot) => slotAcc + slot.length, 0), 0) +
+                filteredData.comandos.length;
+            
+            if (searchTerm) {
+                searchResults.textContent = `Encontrados ${totalFiltered} resultados para "${searchTerm}"`;
+            } else {
+                searchResults.textContent = '';
+            }
+        }
+
+        /**
+         * Renderiza o conteúdo da aba atual
+         */
+        function renderCurrentTab() {
+            switch(currentTab) {
+                case 'equipamentos':
+                    renderEquipamentos();
+                    break;
+                case 'senhas':
+                    renderSenhas();
+                    break;
+                case 'vlans':
+                    renderVlans();
+                    break;
+                case 'comandos':
+                    renderComandos();
+                    break;
+                case 'notas':
+                    loadNotes();
+                    break;
+            }
+        }
+
+        // ===== FUNÇÕES DE RENDERIZAÇÃO =====
+
+        /**
+         * Renderiza a tabela de equipamentos
+         */
+        function renderEquipamentos() {
+            const tbody = document.getElementById('equipamentosBody');
+            const data = searchTerm ? filteredData.equipamentos : database.equipamentos;
+            
+            if (data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="empty-state">
+                            <div class="empty-state-icon">🔍</div>
+                            <div class="empty-state-title">Nenhum equipamento encontrado</div>
+                            <div class="empty-state-message">Tente ajustar os termos da pesquisa</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = data.map(item => `
+                <tr>
+                    <td><strong>${item.tipo}</strong></td>
+                    <td>${item.identificacao}</td>
+                    <td>${item.local}</td>
+                    <td><code>${item.ipPrincipal || '-'}</code></td>
+                    <td><code>${item.ipSecundario || '-'}</code></td>
+                    <td><code>${item.comando}</code></td>
+                    <td>
+                        <button class="btn btn-icon btn-secondary" onclick="copyText('${item.comando}')" title="Copiar comando">
+                            📋
+                        </button>
+                        ${item.ipPrincipal ? `<button class="btn btn-icon btn-secondary" onclick="copyText('${item.ipPrincipal}')" title="Copiar IP">
+                            🌐
+                        </button>` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        /**
+         * Renderiza a tabela de senhas
+         */
+        function renderSenhas() {
+            const tbody = document.getElementById('senhasBody');
+            const data = searchTerm ? filteredData.senhas : database.senhas;
+            
+            if (data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            <div class="empty-state-icon">🔑</div>
+                            <div class="empty-state-title">Nenhuma senha encontrada</div>
+                            <div class="empty-state-message">Tente ajustar os termos da pesquisa</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = data.map(item => `
+                <tr>
+                    <td><strong>${item.equipamento}</strong></td>
+                    <td>
+                        <div class="users-container">
+                            ${item.usuarios.length > 0 ? 
+                                item.usuarios.map(user => `
+                                    <span class="user-badge" onclick="copyText('${user}')" title="Clique para copiar">
+                                        ${user}
+                                    </span>
+                                `).join('') : 
+                                '<span style="color: var(--text-secondary);">-</span>'
+                            }
+                        </div>
+                    </td>
+                    <td>
+                        <div class="passwords-container">
+                            ${item.senhas.map(senha => `
+                                <div class="password-item">
+                                    <span class="password-text">${senha}</span>
+                                    <button class="password-copy" onclick="copyText('${senha}')" title="Copiar senha">
+                                        📋
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-secondary" onclick="copyAllPasswords('${item.equipamento}')" title="Copiar todas as senhas">
+                            📋 Copiar Todas
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        /**
+         * Renderiza as VLANs
+         */
+        function renderVlans() {
+            const container = document.getElementById('vlansContainer');
+            const data = searchTerm ? filteredData.vlans : database.vlans;
+            
+            // Atualizar estatísticas
+            updateVlanStats();
+            
+            if (Object.keys(data).length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🌐</div>
+                        <div class="empty-state-title">Nenhuma VLAN encontrada</div>
+                        <div class="empty-state-message">Tente ajustar os termos da pesquisa</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = Object.entries(data).map(([region, slots]) => `
+                <div class="vlan-region">
+                    <div class="vlan-region-title">
+                        ${region === 'AMAPÁ' ? '🌎' : '🧭'} ${region}
+                    </div>
+                    <div class="vlan-slots-container">
+                        ${Object.entries(slots).map(([slotName, vlans]) => `
+                            <div class="vlan-slot">
+                                <div class="vlan-slot-header">
+                                    <span>${slotName}</span>
+                                    <span>${vlans.length} VLANs</span>
+                                </div>
+                                <div class="vlan-slot-body">
+                                    ${vlans.map(vlan => `
+                                        <div class="vlan-item">
+                                            <span class="vlan-number">VLAN ${vlan.vlan}</span>
+                                            <span class="vlan-port">Porta ${vlan.porta}</span>
+                                            <button class="vlan-copy-btn" onclick="copyText('VLAN ${vlan.vlan}')" title="Copiar VLAN">
+                                                📋
+                                            </button>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Atualiza as estatísticas das VLANs
+         */
+        function updateVlanStats() {
+            let totalVlans = 0;
+            Object.values(database.vlans).forEach(region => {
+                Object.values(region).forEach(slot => {
+                    totalVlans += slot.length;
+                });
+            });
+            document.getElementById('totalVlans').textContent = totalVlans;
+        }
+
+        /**
+         * Renderiza os comandos rápidos
+         */
+        function renderComandos(filter = 'all') {
+            const container = document.getElementById('quickCommands');
+            let data = searchTerm ? filteredData.comandos : database.comandos;
+            
+            // Aplicar filtro de categoria
+            if (filter !== 'all') {
+                data = data.filter(cmd => cmd.categoria === filter);
+            }
+            
+            if (data.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⚡</div>
+                        <div class="empty-state-title">Nenhum comando encontrado</div>
+                        <div class="empty-state-message">Tente ajustar os filtros ou a pesquisa</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = data.map(cmd => `
+                <div class="command-card" onclick="copyCommand('${cmd.comando.replace(/'/g, "\\'")}')">
+                    <div class="command-title">${cmd.titulo}</div>
+                    <div class="command-text">${cmd.comando}</div>
+                    <div style="margin-top: 0.5rem;">
+                        <span class="badge secondary">${cmd.categoria.toUpperCase()}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Carrega as notas salvas do localStorage
+         */
+        function loadNotes() {
+            const savedNotes = localStorage.getItem('technicianNotes');
+            const textarea = document.getElementById('notesTextarea');
+            if (savedNotes) {
+                textarea.value = savedNotes;
+            }
+        }
+
+        /**
+         * Salva as notas no localStorage
+         */
+        function saveNotes() {
+            const textarea = document.getElementById('notesTextarea');
+            const notes = textarea.value;
+            localStorage.setItem('technicianNotes', notes);
+            showToast('success', 'Salvo!', 'Suas anotações foram salvas localmente');
+        }
+
+        /**
+         * Limpa as notas
+         */
+        function clearNotes() {
+            if (confirm('Tem certeza que deseja limpar todas as anotações?')) {
+                document.getElementById('notesTextarea').value = '';
+                localStorage.removeItem('technicianNotes');
+                showToast('success', 'Limpo!', 'Anotações removidas com sucesso');
+            }
+        }
+
+        /**
+         * Função genérica para copiar texto
+         * @param {string} text - Texto a ser copiado
+         */
+        async function copyText(text) {
+            const success = await copyToClipboard(text);
+            if (success) {
+                showToast('success', 'Copiado!', `"${text}" foi copiado para a área de transferência`);
+            } else {
+                showToast('error', 'Erro', 'Não foi possível copiar o texto');
+            }
+        }
+
+        /**
+         * Copia todas as senhas de um equipamento
+         * @param {string} equipment - Nome do equipamento
+         */
+        async function copyAllPasswords(equipment) {
+            const equip = database.senhas.find(item => item.equipamento === equipment);
+            if (equip && equip.senhas.length > 0) {
+                const allPasswords = equip.senhas.join('\n');
+                const success = await copyToClipboard(allPasswords);
+                if (success) {
+                    showToast('success', 'Copiado!', `Todas as senhas de ${equipment} foram copiadas`);
+                } else {
+                    showToast('error', 'Erro', 'Não foi possível copiar as senhas');
+                }
+            }
+        }
+
+        /**
+         * Copia comando com tratamento especial para quebras de linha
+         * @param {string} command - Comando a ser copiado
+         */
+        async function copyCommand(command) {
+            const success = await copyToClipboard(command);
+            if (success) {
+                showToast('success', 'Comando Copiado!', 'Comando copiado para a área de transferência');
+            } else {
+                showToast('error', 'Erro', 'Não foi possível copiar o comando');
+            }
+        }
+
+        /**
+         * Atualiza o contador total de registros
+         */
+        function updateTotalRecords() {
+            const total = 
+                database.equipamentos.length +
+                database.senhas.length +
+                Object.values(database.vlans).reduce((acc, region) => 
+                    acc + Object.values(region).reduce((slotAcc, slot) => slotAcc + slot.length, 0), 0) +
+                database.comandos.length;
+            
+            document.getElementById('totalRecords').textContent = `${total} registros`;
+        }
+
+        /**
+         * Alterna entre modo claro e escuro
+         */
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.getElementById('themeToggle');
+            
+            if (body.hasAttribute('data-theme')) {
+                body.removeAttribute('data-theme');
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        /**
+         * Carrega o tema salvo
+         */
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeToggle = document.getElementById('themeToggle');
+            
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '☀️';
+            }
+        }
+
+        /**
+         * Exibe informações sobre o sistema
+         */
+        function showAbout() {
+            const aboutInfo = `
+🧠 Base de Conhecimento Técnica v1.0.0
+
+Desenvolvido por: Luiz Henrique
+Ano: 2024
+
+📊 Estatísticas:
+• Equipamentos: ${database.equipamentos.length}
+• Senhas: ${database.senhas.length}
+• VLANs: ${Object.values(database.vlans).reduce((acc, region) => acc + Object.values(region).reduce((slotAcc, slot) => slotAcc + slot.length, 0), 0)}
+• Comandos: ${database.comandos.length}
+
+🚀 Tecnologias:
+• HTML5 Semântico
+• CSS3 Moderno
+• JavaScript ES6+
+• Design Responsivo
+• Armazenamento Local
+
+💾 Dados armazenados localmente no navegador.
+            `;
+            
+            // Criar modal para exibir informações
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                animation: fadeIn 0.3s ease-out;
+            `;
+            
+            const modalContent = document.createElement('div');
+            modalContent.style.cssText = `
+                background: var(--bg-primary);
+                padding: 2rem;
+                border-radius: 15px;
+                max-width: 500px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+                box-shadow: var(--shadow-lg);
+                animation: slideInUp 0.3s ease-out;
+            `;
+            
+            modalContent.innerHTML = `
+                <h2 style="color: var(--primary-color); margin-bottom: 1rem;">ℹ️ Sobre o Sistema</h2>
+                <pre style="white-space: pre-wrap; font-family: 'Poppins', sans-serif; line-height: 1.6; color: var(--text-primary);">${aboutInfo}</pre>
+                <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;" onclick="this.closest('div[style]').parentElement.remove()">
+                    Fechar
+                </button>
+            `;
+            
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+            
+            // Fechar ao clicar fora
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+
+        /**
+         * Exporta todos os dados do sistema
+         */
+        function exportAllData() {
+            const allData = {
+                metadata: {
+                    version: '1.0.0',
+                    exportDate: new Date().toISOString(),
+                    author: 'Luiz Henrique',
+                    description: 'Base de Conhecimento Técnica - Exportação Completa'
+                },
+                equipamentos: database.equipamentos,
+                senhas: database.senhas,
+                vlans: database.vlans,
+                comandos: database.comandos
+            };
+            
+            const blob = new Blob([JSON.stringify(allData, null, 2)], { type: 'application/json' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `base_conhecimento_completa_${new Date().toISOString().slice(0, 10)}.json`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('success', 'Exportado!', 'Todos os dados foram exportados com sucesso');
+        }
+
+        // ===== INICIALIZAÇÃO E EVENT LISTENERS =====
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carregar tema salvo
+            loadTheme();
+            
+            // Atualizar contador de registros
+            updateTotalRecords();
+            
+            // Renderizar aba inicial
+            renderCurrentTab();
+            
+            // Event listener para pesquisa
+            const searchInput = document.getElementById('searchInput');
+            let searchTimeout;
+            searchInput.addEventListener('input', function(e) {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    filterData(e.target.value);
+                }, 300);
+            });
+            
+            // Event listeners para abas
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remover classe active de todas as abas
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    document.querySelectorAll('.tab-pane').forEach(pane => {
+                        pane.classList.remove('active');
+                    });
+                    
+                    // Adicionar classe active na aba clicada
+                    this.classList.add('active');
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                    currentTab = tabId;
+                    
+                    // Renderizar conteúdo da aba
+                    renderCurrentTab();
+                });
+            });
+            
+            // Event listeners para exportação
+            document.getElementById('exportEquipamentos').addEventListener('click', function() {
+                const data = searchTerm ? filteredData.equipamentos : database.equipamentos;
+                exportToCSV(data, 'equipamentos');
+            });
+            
+            document.getElementById('exportSenhas').addEventListener('click', function() {
+                const data = searchTerm ? filteredData.senhas : database.senhas;
+                // Preparar dados para CSV com senhas separadas
+                const csvData = data.map(item => ({
+                    equipamento: item.equipamento,
+                    usuarios: item.usuarios.join(' / '),
+                    senhas: item.senhas.join(' / ')
+                }));
+                exportToCSV(csvData, 'senhas');
+            });
+            
+            document.getElementById('exportVlans').addEventListener('click', function() {
+                const data = searchTerm ? filteredData.vlans : database.vlans;
+                const flatData = [];
+                Object.entries(data).forEach(([region, slots]) => {
+                    Object.entries(slots).forEach(([slot, vlans]) => {
+                        vlans.forEach(vlan => {
+                            flatData.push({
+                                regiao: region,
+                                slot: slot,
+                                vlan: vlan.vlan,
+                                porta: vlan.porta
+                            });
+                        });
+                    });
+                });
+                exportToCSV(flatData, 'vlans');
+            });
+            
+            // Event listener para filtro de comandos
+            document.getElementById('commandFilter').addEventListener('change', function(e) {
+                renderComandos(e.target.value);
+            });
+            
+            // Event listeners para notas
+            document.getElementById('saveNotes').addEventListener('click', saveNotes);
+            document.getElementById('clearNotes').addEventListener('click', clearNotes);
+            
+            // Auto-salvar notas enquanto digita
+            const notesTextarea = document.getElementById('notesTextarea');
+            let notesTimeout;
+            notesTextarea.addEventListener('input', function() {
+                clearTimeout(notesTimeout);
+                notesTimeout = setTimeout(() => {
+                    localStorage.setItem('technicianNotes', this.value);
+                }, 1000);
+            });
+            
+            // Event listener para tema
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            
+            // Atalhos de teclado
+            document.addEventListener('keydown', function(e) {
+                // Ctrl/Cmd + K para focar na pesquisa
+                if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                    e.preventDefault();
+                    searchInput.focus();
+                }
+                
+                // Ctrl/Cmd + S para salvar notas (se estiver na aba de notas)
+                if ((e.ctrlKey || e.metaKey) && e.key === 's' && currentTab === 'notas') {
+                    e.preventDefault();
+                    saveNotes();
+                }
+                
+                // ESC para limpar pesquisa
+                if (e.key === 'Escape' && document.activeElement === searchInput) {
+                    searchInput.value = '';
+                    filterData('');
+                    searchInput.blur();
+                }
+            });
+            
+            // Exibir toast de boas-vindas
+            setTimeout(() => {
+                showToast('success', 'Bem-vindo!', 'Base de Conhecimento carregada com sucesso');
+            }, 500);
+        });
+
+        // ===== MANUTENÇÃO E EXPANSÃO =====
+        
+        /**
+         * Adiciona novo equipamento à base de dados
+         * @param {Object} equipment - Dados do equipamento
+         */
+        function addEquipment(equipment) {
+            database.equipaments.push(equipment);
+            updateTotalRecords();
+            if (currentTab === 'equipamentos') {
+                renderEquipamentos();
+            }
+            showToast('success', 'Adicionado!', 'Equipamento adicionado com sucesso');
+        }
+
+        /**
+         * Adiciona nova VLAN a um grupo
+         * @param {string} region - Nome da região
+         * @param {string} slot - Nome do slot
+         * @param {Object} vlan - Dados da VLAN
+         */
+        function addVlan(region, slot, vlan) {
+            if (!database.vlans[region]) {
+                database.vlans[region] = {};
+            }
+            if (!database.vlans[region][slot]) {
+                database.vlans[region][slot] = [];
+            }
+            database.vlans[region][slot].push(vlan);
+            updateTotalRecords();
+            if (currentTab === 'vlans') {
+                renderVlans();
+            }
+            showToast('success', 'Adicionado!', `VLAN ${vlan.vlan} adicionada à ${region} - ${slot}`);
+        }
+
+        /**
+         * Adiciona novo comando rápido
+         * @param {Object} command - Dados do comando
+         */
+        function addCommand(command) {
+            database.comandos.push(command);
+            updateTotalRecords();
+            if (currentTab === 'comandos') {
+                renderComandos();
+            }
+            showToast('success', 'Adicionado!', 'Comando adicionado com sucesso');
+        }
+
+        /**
+         * Adiciona novo equipamento de senha
+         * @param {Object} passwordData - Dados do equipamento e senhas
+         */
+        function addPasswordEquipment(passwordData) {
+            database.senhas.push(passwordData);
+            updateTotalRecords();
+            if (currentTab === 'senhas') {
+                renderSenhas();
+            }
+            showToast('success', 'Adicionado!', 'Equipamento de senha adicionado com sucesso');
+        }
+
+        // Expor funções de manutenção globalmente para fácil acesso via console
+        window.maintenanceAPI = {
+            addEquipment,
+            addVlan,
+            addCommand,
+            addPasswordEquipment,
+            database,
+            exportToCSV,
+            showToast,
+            showAbout,
+            exportAllData
+        };
+    </script>
+</body>
+</html>
